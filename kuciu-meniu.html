@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kūčios — Healthy Vegan Lithuanian Christmas Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-subtle: #F3F1EC;
+      --ink: #1C1B19;
+      --ink-muted: #5C5952;
+      --ink-faint: #8C887F;
+      --border: #E4E0D8;
+      --border-strong: #CCC6BB;
+      --pine: #264A3B;
+      --pine-light: #EBF2EE;
+      --cranberry: #8C2D36;
+      --cranberry-light: #F7EBEC;
+      --radius: 8px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    /* Top utility bar */
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--pine);
+      text-decoration: none;
+    }
+    .topbar-links {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--pine);
+      background: var(--pine-light);
+      color: var(--pine);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-pill:hover {
+      background: var(--pine);
+      color: #fff;
+    }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      padding: 0.42rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .btn-ghost:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    /* Main container */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 5rem;
+    }
+
+    /* Editorial Header */
+    .hero {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+      margin-bottom: 2rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.5rem;
+      align-items: end;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cranberry);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.65rem;
+    }
+    .hero-sub {
+      color: var(--ink-muted);
+      max-width: 58ch;
+      font-size: 0.96rem;
+    }
+
+    /* Servings selector */
+    .scaler-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      min-width: 205px;
+    }
+    .scaler-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: var(--surface-subtle);
+      padding: 3px;
+      border-radius: 6px;
+    }
+    .segmented button {
+      border: none;
+      background: transparent;
+      padding: 0.4rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      font-family: inherit;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .segmented button.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+      font-weight: 600;
+    }
+
+    /* Main tabs */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2rem;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 0.75rem 1rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: -1px;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active {
+      color: var(--pine);
+      border-bottom-color: var(--pine);
+      font-weight: 600;
+    }
+    .tab-count {
+      font-size: 0.75rem;
+      background: var(--surface-subtle);
+      color: var(--ink-muted);
+      padding: 0.1rem 0.48rem;
+      border-radius: 999px;
+    }
+    .tab-btn.active .tab-count {
+      background: var(--pine-light);
+      color: var(--pine);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Quick Dish Jump Strip */
+    .dish-jump {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+    .jump-chip {
+      font-size: 0.8rem;
+      text-decoration: none;
+      padding: 0.35rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink-muted);
+      transition: all 0.15s;
+    }
+    .jump-chip:hover {
+      border-color: var(--pine);
+      color: var(--pine);
+    }
+
+    /* Recipe Cards */
+    .recipe-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 1.75rem;
+      overflow: hidden;
+    }
+    .recipe-header {
+      padding: 1.5rem 1.75rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .recipe-index {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 0.25rem;
+    }
+    .recipe-title {
+      font-family: var(--font-serif);
+      font-size: 1.9rem;
+      font-weight: 400;
+      line-height: 1.12;
+    }
+    .recipe-lt {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      font-style: italic;
+      margin-top: 0.2rem;
+    }
+    .recipe-meta {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--ink-muted);
+    }
+    .badge-pine {
+      background: var(--pine-light);
+      color: var(--pine);
+    }
+
+    .recipe-body {
+      display: grid;
+      grid-template-columns: minmax(250px, 34%) 1fr;
+    }
+    .recipe-ingredients {
+      padding: 1.5rem 1.75rem;
+      border-right: 1px solid var(--border);
+      background: #FCFBF9;
+    }
+    .recipe-steps {
+      padding: 1.5rem 1.75rem;
+    }
+    .section-kicker {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 1rem;
+    }
+
+    /* Interactive Checklist Items */
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      cursor: pointer;
+      font-size: 0.92rem;
+      user-select: none;
+    }
+    .check-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 4px;
+      margin-top: 2px;
+      background: var(--surface);
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+    .check-item input[type="checkbox"]:checked {
+      background: var(--pine);
+      border-color: var(--pine);
+    }
+    .check-item input[type="checkbox"]:checked::after {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 2px;
+      width: 5px;
+      height: 9px;
+      border: solid #fff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+    .check-item.done .item-text {
+      text-decoration: line-through;
+      color: var(--ink-faint);
+    }
+    .qty {
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .check-item.done .qty { color: var(--ink-faint); }
+
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      border-radius: 50%;
+      background: var(--surface-subtle);
+      color: var(--ink-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-top: 1px;
+    }
+    .check-item.done .step-num {
+      background: var(--pine-light);
+      color: var(--pine);
+    }
+
+    .chef-tip {
+      margin-top: 1.25rem;
+      padding: 0.85rem 1rem;
+      background: var(--surface-subtle);
+      border-left: 3px solid var(--pine);
+      border-radius: 0 6px 6px 0;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+    .chef-tip strong { color: var(--ink); }
+
+    .cross-banner {
+      margin-top: 1.15rem;
+      padding: 0.9rem 1.1rem;
+      background: var(--pine-light);
+      border: 1px solid #C8DDD2;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+      color: var(--pine);
+    }
+    .cross-banner a {
+      font-weight: 600;
+      text-decoration: none;
+      padding: 0.4rem 0.85rem;
+      background: var(--pine);
+      color: #fff;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+    .cross-banner a:hover { opacity: 0.9; }
+
+    /* Shopping List */
+    .shop-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .custom-form {
+      display: flex;
+      gap: 0.5rem;
+      flex: 1;
+      min-width: 240px;
+      max-width: 440px;
+    }
+    .custom-form input {
+      flex: 1;
+      padding: 0.5rem 0.8rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: var(--bg);
+    }
+    .custom-form button {
+      padding: 0.5rem 1rem;
+      background: var(--pine);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+    .shop-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.4rem;
+    }
+    .shop-group h3 {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--pine);
+      margin-bottom: 1rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .dish-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-top: 0.25rem;
+    }
+    .dish-tag {
+      font-size: 0.68rem;
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+      background: var(--surface-subtle);
+      color: var(--ink-faint);
+    }
+    .remove-custom {
+      margin-left: auto;
+      background: none;
+      border: none;
+      color: var(--ink-faint);
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 0 0.25rem;
+    }
+    .remove-custom:hover { color: var(--cranberry); }
+
+    /* Timeline */
+    .progress-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+    .progress-bar-bg {
+      height: 8px;
+      background: var(--surface-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--pine);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .timeline-stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.6rem;
+      margin-bottom: 1.15rem;
+    }
+    .stage-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .stage-title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 400;
+    }
+    .stage-when {
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cranberry);
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.82rem;
+      color: var(--ink-faint);
+    }
+
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; }
+      .recipe-body { grid-template-columns: 1fr; }
+      .recipe-ingredients {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .recipe-header, .recipe-ingredients, .recipe-steps { padding: 1.2rem; }
+    }
+
+    @media print {
+      .topbar, .tabs, .dish-jump, .scaler-box, .shop-controls, .cross-banner, .btn-ghost { display: none !important; }
+      .panel { display: block !important; page-break-after: always; }
+      body { background: #fff; }
+      .recipe-card, .shop-group, .timeline-stage { break-inside: avoid; border-color: #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./" class="brand">&larr; Kūčių receptai</a>
+      <div class="topbar-links">
+        <a href="kuciukai.html" class="nav-pill">Kūčiukai &amp; Baking Timers &rarr;</a>
+        <button class="btn-ghost" onclick="window.print()">Print</button>
+        <button class="btn-ghost" id="resetBtn">Reset checks</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Lithuanian Christmas Eve · Whole-Food Plant-Based</div>
+        <h1>Kūčios Festive Table</h1>
+        <p class="hero-sub">Five traditional Lithuanian dishes adapted for a light, whole-food vegan feast—metric measurements, automatic serving scaling, consolidated shopping list, and a calm make-ahead timeline.</p>
+      </div>
+      <div class="scaler-box">
+        <span class="scaler-label">Scale Servings</span>
+        <div class="segmented" id="servingButtons" role="group" aria-label="Servings">
+          <button data-servings="2">2</button>
+          <button data-servings="4" class="active">4</button>
+          <button data-servings="6">6</button>
+        </div>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="recipes" role="tab">Recipes <span class="tab-count">5</span></button>
+      <button class="tab-btn" data-tab="shopping" role="tab">Shopping List <span class="tab-count" id="shopCount">0/0</span></button>
+      <button class="tab-btn" data-tab="timeline" role="tab">Prep Timeline <span class="tab-count" id="timeCount">0%</span></button>
+    </nav>
+
+    <!-- RECIPES PANEL -->
+    <section id="panel-recipes" class="panel active">
+      <div class="dish-jump" id="dishJump"></div>
+      <div id="recipesContainer"></div>
+    </section>
+
+    <!-- SHOPPING LIST PANEL -->
+    <section id="panel-shopping" class="panel">
+      <div class="shop-controls">
+        <form class="custom-form" id="customItemForm">
+          <input type="text" id="customItemInput" placeholder="Add custom item (e.g. dark rye bread, candles)..." />
+          <button type="submit">Add</button>
+        </form>
+        <label class="toggle-label">
+          <input type="checkbox" id="hideCheckedToggle" />
+          Hide checked items
+        </label>
+      </div>
+      <div class="shop-grid" id="shoppingGrid"></div>
+    </section>
+
+    <!-- TIMELINE PANEL -->
+    <section id="panel-timeline" class="panel">
+      <div class="progress-card">
+        <div class="progress-head">
+          <span>Make-Ahead Prep Progress</span>
+          <span id="timelineSummary">0 of 0 steps complete</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="timelineFill"></div>
+        </div>
+      </div>
+      <div id="timelineContainer"></div>
+    </section>
+
+    <footer>
+      <span>Progress saves automatically in your browser.</span>
+      <a href="kuciukai.html" style="color: var(--pine); font-weight: 500; text-decoration: none;">Standalone Kūčiukai Recipe &amp; Timers &rarr;</a>
+    </footer>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'kucios_menu_v1';
+
+    // Base quantities are for 4 servings
+    const RECIPES = [
+      {
+        id: 'dumplings',
+        num: '01',
+        title: 'Wild Mushroom Dumplings',
+        lt: 'Virtinukai su grybais',
+        time: '55 min',
+        tags: ['Warm Main', 'Make-ahead'],
+        ingredients: [
+          { id: 'd1', name: 'dried porcini or mixed wild mushrooms', qty: 40, unit: 'g' },
+          { id: 'd2', name: 'wholemeal spelt flour (plus dusting)', qty: 240, unit: 'g' },
+          { id: 'd3', name: 'warm water (for dough)', qty: 125, unit: 'ml' },
+          { id: 'd4', name: 'brown onions, very finely diced', qty: 2, unit: 'medium' },
+          { id: 'd5', name: 'garlic cloves, minced', qty: 2, unit: 'cloves' },
+          { id: 'd6', name: 'cold-pressed rapeseed oil (or extra mushroom broth)', qty: 1, unit: 'tbsp' },
+          { id: 'd7', name: 'fresh thyme or marjoram, finely chopped', qty: 1, unit: 'tsp' },
+          { id: 'd8', name: 'fine sea salt & cracked black pepper', qty: 1, unit: 'tsp' }
+        ],
+        steps: [
+          'Rinse dried mushrooms, cover with 250 ml boiling water, and soak for 25 minutes. Lift mushrooms out, squeeze dry, and finely mince. Reserve the strained soaking broth.',
+          'Mix wholemeal spelt flour and a pinch of salt in a bowl, pour in warm water, and knead 5 minutes until smooth and supple. Cover with an inverted bowl and rest 20 minutes.',
+          'Sauté diced onions in a splash of mushroom broth (or oil) over medium-low heat for 10 minutes until sweet and golden. Add garlic, minced mushrooms, thyme, salt, and generous black pepper; cook 5 minutes more. Let filling cool completely.',
+          'Roll dough thinly (about 2 mm) on a lightly floured surface and stamp 7 cm rounds. Place 1 heaped teaspoon of filling in each centre, fold into half-moons, and crimp edges tightly.',
+          'Drop dumplings in batches into gently boiling salted water. Once they float, simmer 2–3 minutes more. Serve with reserved warm mushroom broth or caramelized onions.'
+        ],
+        tip: 'Assemble the dumplings up to 24 hours ahead on a flour-dusted tray in the fridge (or freeze solid) so Christmas Eve only takes a 4-minute boil.'
+      },
+      {
+        id: 'beetroot',
+        num: '02',
+        title: 'Beetroot & Prune Salad',
+        lt: 'Burokėlių mišrainė su slyvomis',
+        time: '20 min (+ roasting)',
+        tags: ['Cold Starter', 'No Mayo'],
+        ingredients: [
+          { id: 'b1', name: 'cooked or roasted beetroot, coarsely grated', qty: 500, unit: 'g' },
+          { id: 'b2', name: 'pitted prunes, finely chopped', qty: 80, unit: 'g' },
+          { id: 'b3', name: 'walnut halves, lightly toasted & chopped', qty: 60, unit: 'g' },
+          { id: 'b4', name: 'silken tofu (for creamy dressing)', qty: 120, unit: 'g' },
+          { id: 'b5', name: 'wholegrain or Dijon mustard', qty: 1, unit: 'tbsp' },
+          { id: 'b6', name: 'fresh lemon juice', qty: 1.5, unit: 'tbsp' },
+          { id: 'b7', name: 'garlic clove, finely grated', qty: 1, unit: 'clove' },
+          { id: 'b8', name: 'fresh dill, finely chopped', qty: 2, unit: 'tbsp' }
+        ],
+        steps: [
+          'If roasting raw beetroots from scratch, wrap whole scrubbed bulbs in foil and roast at 200°C for 50–60 minutes until tender; cool, peel, and coarsely grate.',
+          'Blend silken tofu, mustard, lemon juice, grated garlic, a pinch of salt, and black pepper until silky smooth.',
+          'Combine grated beetroot, chopped prunes, and two-thirds of the toasted walnuts in a serving bowl.',
+          'Fold in the silken-tofu dressing until evenly coated. Chill at least 1 hour so the earthy beetroot and sweet prunes meld.',
+          'Just before serving, scatter the remaining walnuts and fresh dill on top.'
+        ],
+        tip: 'Silken tofu replaces heavy mayonnaise with velvety texture and extra plant protein. For extra substance, fold in half a tin of drained red kidney beans.'
+      },
+      {
+        id: 'kuciukai',
+        num: '03',
+        title: 'Spelt Kūčiukai with Soy Milk',
+        lt: 'Kūčiukai su sojų pienu',
+        time: '25 min active (+ rise & bake)',
+        tags: ['Tradition', 'Make-ahead'],
+        crossLink: true,
+        ingredients: [
+          { id: 'k1', name: 'wholemeal spelt flour (or 50/50 white spelt)', qty: 300, unit: 'g' },
+          { id: 'k2', name: 'lukewarm unsweetened soy milk (for dough)', qty: 150, unit: 'ml' },
+          { id: 'k3', name: 'instant dried yeast', qty: 7, unit: 'g' },
+          { id: 'k4', name: 'blue poppy seeds', qty: 45, unit: 'g' },
+          { id: 'k5', name: 'date syrup or maple syrup', qty: 3, unit: 'tbsp' },
+          { id: 'k6', name: 'mild rapeseed oil (or applesauce)', qty: 2, unit: 'tbsp' },
+          { id: 'k7', name: 'unsweetened soy milk (to serve, warmed or chilled)', qty: 500, unit: 'ml' },
+          { id: 'k8', name: 'extra poppy seeds & pitted dates (for serving milk)', qty: 2, unit: 'tbsp' }
+        ],
+        steps: [
+          'Bloom yeast with 1 tbsp syrup in lukewarm soy milk for 8 minutes until frothy. Combine flour, ½ tsp salt, and poppy seeds; knead in yeast mixture, remaining syrup, and oil for 5–7 minutes.',
+          'Cover and rise in a warm place for 45–60 minutes until doubled.',
+          'Preheat oven to 180°C fan (200°C conventional). Roll dough into 1 cm pencil-thin ropes, cut into 1 cm pillows, and scatter on lined trays.',
+          'Bake 10–14 minutes, shaking the tray halfway through until lightly golden. Cool completely on a rack.',
+          'To serve, gently blend or whisk serving soy milk with a spoonful of soaked poppy seeds and a drizzle of date syrup; pour over bowls of crisp kūčiukai 5 minutes before eating.'
+        ],
+        tip: 'Bake 1–2 days ahead and store in an airtight tin—they hold their crunch beautifully in warm soy milk.'
+      },
+      {
+        id: 'beans',
+        num: '04',
+        title: 'Bean & Pickled Cucumber Salad',
+        lt: 'Pupelių ir raugintų agurkų mišrainė',
+        time: '15 min',
+        tags: ['Cold Starter', 'No-cook'],
+        ingredients: [
+          { id: 'p1', name: 'cooked cannellini or butter beans, drained & rinsed', qty: 480, unit: 'g' },
+          { id: 'p2', name: 'fermented pickled cucumbers (rauginti agurkai), diced', qty: 180, unit: 'g' },
+          { id: 'p3', name: 'spring onions, thinly sliced', qty: 4, unit: 'stalks' },
+          { id: 'p4', name: 'fresh dill, finely chopped', qty: 3, unit: 'tbsp' },
+          { id: 'p5', name: 'cold-pressed flaxseed or pumpkin seed oil', qty: 2, unit: 'tbsp' },
+          { id: 'p6', name: 'apple cider vinegar or pickle brine', qty: 1, unit: 'tbsp' },
+          { id: 'p7', name: 'freshly cracked black pepper', qty: 0.5, unit: 'tsp' }
+        ],
+        steps: [
+          'Drain and rinse the beans well, patting lightly dry so the dressing clings rather than watering down.',
+          'Dice the fermented cucumbers into neat bite-sized cubes and thinly slice both white and green parts of the spring onions.',
+          'Whisk cold-pressed oil, pickle brine (or apple cider vinegar), and cracked black pepper together.',
+          'Toss beans, cucumbers, spring onions, and most of the fresh dill with the dressing. Taste before adding salt—fermented cucumbers bring plenty of seasoning.',
+          'Rest 20 minutes in the fridge, then finish with remaining fresh dill right before bringing to the table.'
+        ],
+        tip: 'Look for naturally lacto-fermented cucumbers in brine (without vinegar or sugar) in Polish/Lithuanian delis for authentic gut-friendly tang.'
+      },
+      {
+        id: 'apples',
+        num: '05',
+        title: 'Baked Stuffed Apples',
+        lt: 'Kepti įdaryti obuoliai',
+        time: '40 min',
+        tags: ['Dessert', 'Whole-Food'],
+        ingredients: [
+          { id: 'a1', name: 'firm tart apples (Bramley, Braeburn, or Antonovka)', qty: 4, unit: 'apples' },
+          { id: 'a2', name: 'rolled oats', qty: 60, unit: 'g' },
+          { id: 'a3', name: 'walnuts, roughly chopped', qty: 40, unit: 'g' },
+          { id: 'a4', name: 'dried cranberries (unsweetened or apple-juice sweetened)', qty: 40, unit: 'g' },
+          { id: 'a5', name: 'ground cinnamon', qty: 1.5, unit: 'tsp' },
+          { id: 'a6', name: 'date syrup or maple syrup', qty: 2, unit: 'tbsp' },
+          { id: 'a7', name: 'orange zest & splash of warm water (for dish)', qty: 1, unit: 'orange' }
+        ],
+        steps: [
+          'Preheat oven to 180°C fan (200°C conventional). Core each apple from the top, leaving about 1 cm intact at the base so the filling stays put.',
+          'Score a shallow horizontal line around the middle of each apple skin to stop them bursting during baking.',
+          'Mix rolled oats, chopped walnuts, dried cranberries, cinnamon, orange zest, and syrup in a small bowl.',
+          'Pack the oat-nut mixture firmly into each apple cavity, mounding slightly on top. Stand apples snugly in a baking dish with 3 tbsp warm water in the bottom.',
+          'Bake 28–35 minutes until skins are blistered and flesh yields easily to a knife tip. Serve warm straight from the dish.'
+        ],
+        tip: 'Pop these into the oven just as you sit down for the cold starters—by the time everyone finishes dumplings, the kitchen smells of cinnamon and roasted apples.'
+      }
+    ];
+
+    // Consolidated Shopping List (base quantities for 4 servings)
+    const SHOPPING_GROUPS = [
+      {
+        group: 'Fresh Produce & Herbs',
+        items: [
+          { id: 's-beet', name: 'Beetroot (raw to roast, or vacuum-packed cooked)', qty: 500, unit: 'g', dishes: ['Beetroot Salad'] },
+          { id: 's-apples', name: 'Firm tart apples (Braeburn or Bramley)', qty: 4, unit: 'apples', dishes: ['Baked Apples'] },
+          { id: 's-onions', name: 'Brown onions', qty: 2, unit: 'medium', dishes: ['Dumplings'] },
+          { id: 's-spring', name: 'Spring onions', qty: 4, unit: 'stalks', dishes: ['Bean Salad'] },
+          { id: 's-garlic', name: 'Garlic bulb', qty: 1, unit: 'bulb', dishes: ['Dumplings', 'Beetroot Salad'] },
+          { id: 's-dill', name: 'Fresh dill (large bunch)', qty: 1, unit: 'bunch', dishes: ['Beetroot Salad', 'Bean Salad'] },
+          { id: 's-thyme', name: 'Fresh thyme or marjoram', qty: 1, unit: 'small pack', dishes: ['Dumplings'] },
+          { id: 's-lemon', name: 'Unwaxed lemon', qty: 1, unit: 'lemon', dishes: ['Beetroot Salad'] },
+          { id: 's-orange', name: 'Unwaxed orange', qty: 1, unit: 'orange', dishes: ['Baked Apples'] }
+        ]
+      },
+      {
+        group: 'Wholefood Pantry & Grains',
+        items: [
+          { id: 's-spelt', name: 'Wholemeal spelt flour', qty: 600, unit: 'g', dishes: ['Dumplings', 'Kūčiukai'] },
+          { id: 's-mush', name: 'Dried porcini or mixed wild mushrooms', qty: 40, unit: 'g', dishes: ['Dumplings'] },
+          { id: 's-beans', name: 'Cannellini or butter beans (2 × 400 g tins)', qty: 2, unit: 'tins', dishes: ['Bean Salad'] },
+          { id: 's-poppy', name: 'Blue poppy seeds', qty: 65, unit: 'g', dishes: ['Kūčiukai'] },
+          { id: 's-yeast', name: 'Instant dried yeast (7 g sachet)', qty: 1, unit: 'sachet', dishes: ['Kūčiukai'] },
+          { id: 's-oats', name: 'Rolled oats', qty: 60, unit: 'g', dishes: ['Baked Apples'] },
+          { id: 's-walnuts', name: 'Walnut halves', qty: 100, unit: 'g', dishes: ['Beetroot Salad', 'Baked Apples'] },
+          { id: 's-prunes', name: 'Pitted prunes', qty: 80, unit: 'g', dishes: ['Beetroot Salad'] },
+          { id: 's-cran', name: 'Dried cranberries', qty: 40, unit: 'g', dishes: ['Baked Apples'] }
+        ]
+      },
+      {
+        group: 'Chilled & Fermented',
+        items: [
+          { id: 's-soymilk', name: 'Unsweetened soy milk', qty: 750, unit: 'ml', dishes: ['Kūčiukai'] },
+          { id: 's-tofu', name: 'Silken tofu (1 pack)', qty: 120, unit: 'g', dishes: ['Beetroot Salad'] },
+          { id: 's-pickles', name: 'Fermented cucumbers (rauginti agurkai)', qty: 180, unit: 'g', dishes: ['Bean Salad'] }
+        ]
+      },
+      {
+        group: 'Spices, Oils & Sweeteners',
+        items: [
+          { id: 's-syrup', name: 'Date syrup or maple syrup', qty: 6, unit: 'tbsp', dishes: ['Kūčiukai', 'Baked Apples'] },
+          { id: 's-flax', name: 'Cold-pressed flaxseed or pumpkin seed oil', qty: 2, unit: 'tbsp', dishes: ['Bean Salad'] },
+          { id: 's-rape', name: 'Mild rapeseed oil (or applesauce)', qty: 3, unit: 'tbsp', dishes: ['Dumplings', 'Kūčiukai'] },
+          { id: 's-mustard', name: 'Wholegrain or Dijon mustard', qty: 1, unit: 'tbsp', dishes: ['Beetroot Salad'] },
+          { id: 's-cinn', name: 'Ground cinnamon, sea salt & black pepper', qty: 1, unit: 'pantry', dishes: ['All dishes'] }
+        ]
+      }
+    ];
+
+    const TIMELINE_STAGES = [
+      {
+        id: 'stage-1',
+        when: '1–2 Days Before',
+        title: 'Bake Kūčiukai & Prep Base Ingredients',
+        tasks: [
+          { id: 't1', text: 'Bake the spelt kūčiukai, cool thoroughly, and store in an airtight tin.' },
+          { id: 't2', text: 'Roast whole beetroots (if using raw), cool, and refrigerate unpeeled until morning.' },
+          { id: 't3', text: 'Toast walnuts in a dry pan for both the beetroot salad and baked apples; store in a jar.' }
+        ]
+      },
+      {
+        id: 'stage-2',
+        when: 'Morning of Kūčios',
+        title: 'Assemble Dumplings & Cold Salads',
+        tasks: [
+          { id: 't4', text: 'Soak dried wild mushrooms, cook the onion-mushroom filling, and chill completely.' },
+          { id: 't5', text: 'Knead spelt dough, shape all virtinukai, and chill on a flour-dusted tray (covered lightly).' },
+          { id: 't6', text: 'Blend silken-tofu dressing and fold together the beetroot & prune salad to chill.' },
+          { id: 't7', text: 'Toss the white bean & pickled cucumber salad so flavours settle.' }
+        ]
+      },
+      {
+        id: 'stage-3',
+        when: '1 Hour Before Dinner',
+        title: 'Prepare Apples & Set the Table',
+        tasks: [
+          { id: 't8', text: 'Core, score, and pack the baking apples with oats, walnuts, cranberries, and cinnamon.' },
+          { id: 't9', text: 'Set the table, chill or warm your soy milk base, and set out cold starters to lose fridge chill.' },
+          { id: 't10', text: 'Bring a large pot of salted water to a gentle simmer for the dumplings.' }
+        ]
+      },
+      {
+        id: 'stage-4',
+        when: 'Final 15 Minutes',
+        title: 'Cook, Garnish & Serve',
+        tasks: [
+          { id: 't11', text: 'Slide stuffed apples into a 180°C fan oven (30–35 min, ready right after mains).' },
+          { id: 't12', text: 'Boil wild mushroom virtinukai in batches until floating + 2–3 minutes; warm reserved broth.' },
+          { id: 't13', text: 'Scatter fresh dill and reserved walnuts over both salads; serve kūčiukai with soy milk.' }
+        ]
+      }
+    ];
+
+    // State management
+    let state = {
+      servings: 4,
+      tab: 'recipes',
+      checked: {},
+      hideChecked: false,
+      customItems: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state = { ...state, ...JSON.parse(raw) };
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function formatQty(baseQty, unit) {
+      if (unit === 'pantry') return 'To taste';
+      const factor = state.servings / 4;
+      const val = baseQty * factor;
+      if (unit === 'g' || unit === 'ml') {
+        const rounded = val >= 100 ? Math.round(val / 5) * 5 : Math.round(val);
+        return `${rounded} ${unit}`;
+      }
+      const nice = Math.round(val * 4) / 4;
+      const whole = Math.floor(nice);
+      const frac = nice - whole;
+      const fracMap = { 0.25: '¼', 0.5: '½', 0.75: '¾' };
+      const numStr = (whole > 0 ? whole : '') + (fracMap[frac] || (frac ? nice.toFixed(1) : ''));
+      const displayNum = numStr || '0.5';
+      // Singularize simple units if 1
+      let u = unit;
+      if (nice <= 1) {
+        if (u === 'tins') u = 'tin';
+        if (u === 'cloves') u = 'clove';
+        if (u === 'stalks') u = 'stalk';
+        if (u === 'apples') u = 'apple';
+      } else {
+        if (u === 'sachet') u = 'sachets';
+        if (u === 'bulb') u = 'bulbs';
+        if (u === 'bunch') u = 'bunches';
+        if (u === 'lemon') u = 'lemons';
+        if (u === 'orange') u = 'oranges';
+        if (u === 'clove') u = 'cloves';
+      }
+      return `${displayNum} ${u}`;
+    }
+
+    function renderRecipes() {
+      const jump = document.getElementById('dishJump');
+      jump.innerHTML = RECIPES.map(r =>
+        `<a class="jump-chip" href="#dish-${r.id}">${r.num} · ${r.title}</a>`
+      ).join('');
+
+      const container = document.getElementById('recipesContainer');
+      container.innerHTML = RECIPES.map(r => {
+        const ingHTML = r.ingredients.map(ing => {
+          const key = `ing-${ing.id}`;
+          const isDone = !!state.checked[key];
+          return `
+            <li>
+              <label class="check-item ${isDone ? 'done' : ''}">
+                <input type="checkbox" data-key="${key}" ${isDone ? 'checked' : ''} />
+                <span class="item-text"><span class="qty">${formatQty(ing.qty, ing.unit)}</span> ${ing.name}</span>
+              </label>
+            </li>`;
+        }).join('');
+
+        const stepsHTML = r.steps.map((step, idx) => {
+          const key = `step-${r.id}-${idx}`;
+          const isDone = !!state.checked[key];
+          return `
+            <li>
+              <label class="check-item ${isDone ? 'done' : ''}">
+                <input type="checkbox" data-key="${key}" ${isDone ? 'checked' : ''} />
+                <span class="step-num">${idx + 1}</span>
+                <span class="item-text">${step}</span>
+              </label>
+            </li>`;
+        }).join('');
+
+        const banner = r.crossLink ? `
+          <div class="cross-banner">
+            <span><strong>Baking kūčiukai now?</strong> Open the dedicated page with 0.5×/1×/2× scaling, flour/oil-free swaps &amp; built-in oven timers.</span>
+            <a href="kuciukai.html">Open Kūčiukai Guide &rarr;</a>
+          </div>` : '';
+
+        return `
+          <article class="recipe-card" id="dish-${r.id}">
+            <div class="recipe-header">
+              <div>
+                <div class="recipe-index">Dish ${r.num} · Serves ${state.servings}</div>
+                <h2 class="recipe-title">${r.title}</h2>
+                <div class="recipe-lt">${r.lt}</div>
+              </div>
+              <div class="recipe-meta">
+                <span class="badge badge-pine">${r.time}</span>
+                ${r.tags.map(t => `<span class="badge">${t}</span>`).join('')}
+              </div>
+            </div>
+            <div class="recipe-body">
+              <div class="recipe-ingredients">
+                <div class="section-kicker">Ingredients</div>
+                <ul class="check-list">${ingHTML}</ul>
+              </div>
+              <div class="recipe-steps">
+                <div class="section-kicker">Method</div>
+                <ol class="step-list">${stepsHTML}</ol>
+                <div class="chef-tip"><strong>Kitchen note:</strong> ${r.tip}</div>
+                ${banner}
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    function renderShopping() {
+      const grid = document.getElementById('shoppingGrid');
+      let total = 0;
+      let done = 0;
+
+      const groupsHTML = SHOPPING_GROUPS.map(g => {
+        const itemsHTML = g.items.map(item => {
+          const key = `shop-${item.id}`;
+          const isDone = !!state.checked[key];
+          total++;
+          if (isDone) done++;
+          if (state.hideChecked && isDone) return '';
+          return `
+            <li>
+              <label class="check-item ${isDone ? 'done' : ''}">
+                <input type="checkbox" data-key="${key}" ${isDone ? 'checked' : ''} />
+                <span class="item-text">
+                  <span class="qty">${formatQty(item.qty, item.unit)}</span> ${item.name}
+                  <div class="dish-tags">${item.dishes.map(d => `<span class="dish-tag">${d}</span>`).join('')}</div>
+                </span>
+              </label>
+            </li>`;
+        }).join('');
+
+        return `
+          <div class="shop-group">
+            <h3>${g.group}</h3>
+            <ul class="check-list">${itemsHTML || '<li style="font-size:0.84rem;color:var(--ink-faint);">All items checked off.</li>'}</ul>
+          </div>`;
+      }).join('');
+
+      let customHTML = '';
+      if (state.customItems.length > 0) {
+        const cItems = state.customItems.map(c => {
+          const key = `shop-custom-${c.id}`;
+          const isDone = !!state.checked[key];
+          total++;
+          if (isDone) done++;
+          if (state.hideChecked && isDone) return '';
+          return `
+            <li style="display:flex;align-items:center;gap:0.5rem;">
+              <label class="check-item ${isDone ? 'done' : ''}" style="flex:1;">
+                <input type="checkbox" data-key="${key}" ${isDone ? 'checked' : ''} />
+                <span class="item-text">${escapeHTML(c.text)}</span>
+              </label>
+              <button class="remove-custom" data-remove="${c.id}" title="Remove">&times;</button>
+            </li>`;
+        }).join('');
+
+        customHTML = `
+          <div class="shop-group">
+            <h3>Custom Additions</h3>
+            <ul class="check-list">${cItems || '<li style="font-size:0.84rem;color:var(--ink-faint);">All custom items checked off.</li>'}</ul>
+          </div>`;
+      }
+
+      grid.innerHTML = groupsHTML + customHTML;
+      document.getElementById('shopCount').textContent = `${done}/${total}`;
+      document.getElementById('hideCheckedToggle').checked = state.hideChecked;
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById('timelineContainer');
+      let total = 0;
+      let done = 0;
+
+      container.innerHTML = TIMELINE_STAGES.map(stage => {
+        const tasksHTML = stage.tasks.map(t => {
+          const key = `time-${t.id}`;
+          const isDone = !!state.checked[key];
+          total++;
+          if (isDone) done++;
+          return `
+            <li>
+              <label class="check-item ${isDone ? 'done' : ''}">
+                <input type="checkbox" data-key="${key}" ${isDone ? 'checked' : ''} />
+                <span class="item-text">${t.text}</span>
+              </label>
+            </li>`;
+        }).join('');
+
+        return `
+          <div class="timeline-stage">
+            <div class="stage-header">
+              <h3 class="stage-title">${stage.title}</h3>
+              <span class="stage-when">${stage.when}</span>
+            </div>
+            <ul class="check-list">${tasksHTML}</ul>
+          </div>`;
+      }).join('');
+
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('timelineSummary').textContent = `${done} of ${total} steps complete (${pct}%)`;
+      document.getElementById('timelineFill').style.width = `${pct}%`;
+      document.getElementById('timeCount').textContent = `${pct}%`;
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function renderAll() {
+      // Serving buttons
+      document.querySelectorAll('#servingButtons button').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.servings) === state.servings);
+      });
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === state.tab);
+      });
+      document.querySelectorAll('.panel').forEach(p => {
+        p.classList.toggle('active', p.id === `panel-${state.tab}`);
+      });
+
+      renderRecipes();
+      renderShopping();
+      renderTimeline();
+    }
+
+    // Event delegation
+    document.addEventListener('change', e => {
+      const cb = e.target;
+      if (cb.matches('input[type="checkbox"][data-key]')) {
+        const key = cb.dataset.key;
+        state.checked[key] = cb.checked;
+        saveState();
+        renderAll();
+      }
+      if (cb.id === 'hideCheckedToggle') {
+        state.hideChecked = cb.checked;
+        saveState();
+        renderShopping();
+      }
+    });
+
+    document.addEventListener('click', e => {
+      const sBtn = e.target.closest('#servingButtons button');
+      if (sBtn) {
+        state.servings = Number(sBtn.dataset.servings);
+        saveState();
+        renderAll();
+        return;
+      }
+      const tBtn = e.target.closest('.tab-btn');
+      if (tBtn) {
+        state.tab = tBtn.dataset.tab;
+        saveState();
+        renderAll();
+        return;
+      }
+      const rem = e.target.closest('.remove-custom');
+      if (rem) {
+        const id = rem.dataset.remove;
+        state.customItems = state.customItems.filter(c => c.id !== id);
+        delete state.checked[`shop-custom-${id}`];
+        saveState();
+        renderShopping();
+      }
+    });
+
+    document.getElementById('customItemForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = document.getElementById('customItemInput');
+      const val = input.value.trim();
+      if (!val) return;
+      state.customItems.push({ id: Date.now().toString(36), text: val });
+      input.value = '';
+      saveState();
+      renderShopping();
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      if (confirm('Clear all checked ingredients, shopping items, and timeline steps?')) {
+        state.checked = {};
+        saveState();
+        renderAll();
+      }
+    });
+
+    loadState();
+    renderAll();
+  </script>
+</body>
+</html>

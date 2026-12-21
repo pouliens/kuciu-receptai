@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Healthy Vegan Spelt Kūčiukai — Recipe &amp; Oven Timers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-subtle: #F3F1EC;
+      --ink: #1C1B19;
+      --ink-muted: #5C5952;
+      --ink-faint: #8C887F;
+      --border: #E4E0D8;
+      --border-strong: #CCC6BB;
+      --pine: #264A3B;
+      --pine-light: #EBF2EE;
+      --cranberry: #8C2D36;
+      --cranberry-light: #F7EBEC;
+      --amber: #8A5A12;
+      --amber-light: #FBF4E4;
+      --radius: 8px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 5.5rem;
+    }
+
+    /* Top bar */
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--pine);
+      text-decoration: none;
+      padding: 0.38rem 0.8rem;
+      border-radius: 999px;
+      background: var(--pine-light);
+      border: 1px solid var(--pine);
+      transition: all 0.15s;
+    }
+    .back-link:hover {
+      background: var(--pine);
+      color: #fff;
+    }
+    .topbar-actions {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      padding: 0.4rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { border-color: var(--ink); color: var(--ink); }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 3rem;
+    }
+
+    /* Header */
+    .hero {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.75rem;
+      margin-bottom: 1.75rem;
+    }
+    .eyebrow {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cranberry);
+      margin-bottom: 0.45rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      line-height: 1.05;
+      margin-bottom: 0.6rem;
+    }
+    .hero-sub {
+      color: var(--ink-muted);
+      max-width: 62ch;
+      font-size: 0.96rem;
+      margin-bottom: 1.4rem;
+    }
+
+    /* Quick stats strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+    .stat-val {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 0.15rem;
+    }
+
+    /* Live controls bar */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .control-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.85rem 1rem;
+    }
+    .control-title {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 0.5rem;
+    }
+    .seg {
+      display: flex;
+      gap: 4px;
+      background: var(--surface-subtle);
+      padding: 3px;
+      border-radius: 6px;
+    }
+    .seg button {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 0.42rem 0.5rem;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .seg button.active {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+
+    /* Two-column editorial grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 36%) 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.65rem;
+      margin-bottom: 1.25rem;
+    }
+    .card-kicker {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--pine);
+      margin-bottom: 1rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      cursor: pointer;
+      font-size: 0.92rem;
+      user-select: none;
+    }
+    .check-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 4px;
+      margin-top: 2px;
+      background: var(--surface);
+      cursor: pointer;
+      position: relative;
+    }
+    .check-item input[type="checkbox"]:checked {
+      background: var(--pine);
+      border-color: var(--pine);
+    }
+    .check-item input[type="checkbox"]:checked::after {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 2px;
+      width: 5px;
+      height: 9px;
+      border: solid #fff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+    .check-item.done .item-text {
+      text-decoration: line-through;
+      color: var(--ink-faint);
+    }
+    .qty { font-weight: 600; color: var(--ink); }
+    .check-item.done .qty { color: var(--ink-faint); }
+
+    /* Step cards */
+    .step-block {
+      padding: 1.1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .step-block:first-of-type { padding-top: 0; }
+    .step-block:last-of-type { border-bottom: none; padding-bottom: 0; }
+
+    .step-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      cursor: pointer;
+    }
+    .step-badge {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      border-radius: 50%;
+      background: var(--surface-subtle);
+      color: var(--ink-muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .step-block.done .step-badge {
+      background: var(--pine);
+      color: #fff;
+    }
+    .step-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+    .step-block.done .step-title,
+    .step-block.done .step-desc {
+      color: var(--ink-faint);
+      text-decoration: line-through;
+    }
+    .step-desc {
+      margin-left: 3.1rem;
+      margin-top: 0.35rem;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    /* Inline timer buttons */
+    .timer-row {
+      margin-left: 3.1rem;
+      margin-top: 0.7rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .timer-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.38rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--pine);
+      background: var(--pine-light);
+      color: var(--pine);
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .timer-btn:hover {
+      background: var(--pine);
+      color: #fff;
+    }
+    .timer-btn.shake-tag {
+      border-color: var(--amber);
+      background: var(--amber-light);
+      color: var(--amber);
+    }
+    .timer-btn.shake-tag:hover {
+      background: var(--amber);
+      color: #fff;
+    }
+
+    /* Tips list */
+    .tips-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      font-size: 0.87rem;
+      color: var(--ink-muted);
+    }
+    .tips-list strong { color: var(--ink); }
+
+    .dynamic-note {
+      margin-top: 1rem;
+      padding: 0.8rem 0.95rem;
+      background: var(--surface-subtle);
+      border-left: 3px solid var(--pine);
+      border-radius: 0 6px 6px 0;
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+    }
+
+    /* Sticky Timer Dock */
+    .timer-dock {
+      position: fixed;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(94vw, 680px);
+      background: #1C1B19;
+      color: #FAF9F6;
+      border-radius: 12px;
+      padding: 0.85rem 1.15rem;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      z-index: 50;
+    }
+    .timer-dock.visible { display: flex; }
+    .dock-info { display: flex; flex-direction: column; gap: 0.1rem; }
+    .dock-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: #BDB8AE; }
+    .dock-time { font-variant-numeric: tabular-nums; font-size: 1.55rem; font-weight: 600; line-height: 1.1; }
+    .dock-alert { font-size: 0.78rem; color: #F2C97D; font-weight: 500; }
+    .dock-btns { display: flex; gap: 0.4rem; align-items: center; }
+    .dock-btn {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 0.42rem 0.75rem;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .dock-btn:hover { background: rgba(255,255,255,0.22); }
+    .dock-btn.primary { background: #3A7A5F; border-color: #3A7A5F; }
+
+    footer {
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.82rem;
+      color: var(--ink-faint);
+    }
+
+    @media (max-width: 820px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      .topbar, .controls-grid, .timer-row, .timer-dock { display: none !important; }
+      body { background: #fff; padding-bottom: 0; }
+      .main-grid { grid-template-columns: 35% 1fr; gap: 1.2rem; }
+      .card { break-inside: avoid; border-color: #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="kuciu-meniu.html" class="back-link">&larr; Full Kūčios Menu</a>
+      <div class="topbar-actions">
+        <button class="btn-ghost" id="muteBtn" title="Toggle timer sound">Sound: On</button>
+        <button class="btn-ghost" onclick="window.print()">Print</button>
+        <button class="btn-ghost" id="resetBtn">Reset checks</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Traditional Lithuanian Christmas Eve Biscuits</div>
+      <h1>Healthy Vegan Spelt Kūčiukai</h1>
+      <p class="hero-sub">Crisp, nutty, poppy-seed pillows baked in a standard home oven with wholemeal spelt and date or maple syrup. Scale the batch, toggle flour or oil-free swaps, and run kitchen timers directly from each step.</p>
+      <div class="stats-strip">
+        <div class="stat-box">
+          <div class="stat-label">Oven Temp</div>
+          <div class="stat-val">180°C fan · 200°C · Gas 6</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Yield</div>
+          <div class="stat-val" id="yieldVal">2–3 baking trays</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Active Prep</div>
+          <div class="stat-val">~25 minutes</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Bake Time</div>
+          <div class="stat-val">10–14 min per tray</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls-grid">
+      <div class="control-card">
+        <div class="control-title">Batch Size</div>
+        <div class="seg" id="scaleSeg">
+          <button data-scale="0.5">0.5× (1 tray)</button>
+          <button data-scale="1" class="active">1× Classic</button>
+          <button data-scale="2">2× Feast</button>
+        </div>
+      </div>
+      <div class="control-card">
+        <div class="control-title">Flour Blend</div>
+        <div class="seg" id="flourSeg">
+          <button data-flour="whole" class="active">100% Wholemeal Spelt</button>
+          <button data-flour="split">50/50 Light Split</button>
+        </div>
+      </div>
+      <div class="control-card">
+        <div class="control-title">Fat Option</div>
+        <div class="seg" id="fatSeg">
+          <button data-fat="oil" class="active">Rapeseed Oil</button>
+          <button data-fat="oilfree">Oil-Free (Applesauce)</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="main-grid">
+      <!-- LEFT COLUMN -->
+      <div>
+        <section class="card">
+          <div class="card-kicker">
+            <span>Ingredients</span>
+            <span id="ingProgress" style="color:var(--ink-faint);font-weight:500;">0/7</span>
+          </div>
+          <ul class="check-list" id="ingredientsList"></ul>
+          <div class="dynamic-note" id="dynamicNote"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-kicker"><span>Equipment</span></div>
+          <ul class="check-list" id="equipmentList"></ul>
+        </section>
+
+        <section class="card">
+          <div class="card-kicker"><span>Home-Oven Reference</span></div>
+          <ul class="tips-list">
+            <li><strong>Soft vs. crisp texture:</strong> Pull trays at <strong>10–11 min</strong> for bready snacks straight from the bowl, or bake <strong>13–14 min</strong> for crunchy biscuits that hold up in poppy seed or soy milk.</li>
+            <li><strong>Watch browning:</strong> Wholemeal spelt and date syrup caramelize quicker than white flour—peek in at minute 10.</li>
+            <li><strong>Make ahead:</strong> Store completely cooled kūčiukai in an airtight tin at room temperature for up to <strong>2 weeks</strong>.</li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div>
+        <section class="card">
+          <div class="card-kicker">
+            <span>Oven Method &amp; Timers</span>
+            <span id="stepProgress" style="color:var(--ink-faint);font-weight:500;">0/6</span>
+          </div>
+          <div id="stepsList"></div>
+        </section>
+      </div>
+    </div>
+
+    <footer>
+      <span>Checklist &amp; preferences auto-save in your browser.</span>
+      <a href="kuciu-meniu.html" style="color: var(--pine); font-weight: 500; text-decoration: none;">&larr; Return to Full Kūčios Menu</a>
+    </footer>
+  </main>
+
+  <!-- Floating Kitchen Timer Dock -->
+  <div class="timer-dock" id="timerDock" role="status" aria-live="polite">
+    <div class="dock-info">
+      <span class="dock-label" id="dockLabel">Timer</span>
+      <span class="dock-time" id="dockTime">00:00</span>
+      <span class="dock-alert" id="dockAlert"></span>
+    </div>
+    <div class="dock-btns">
+      <button class="dock-btn primary" id="dockToggleBtn">Pause</button>
+      <button class="dock-btn" id="dockPlusBtn">+1m</button>
+      <button class="dock-btn" id="dockStopBtn">Dismiss</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'kuciukai_recipe_v1';
+
+    let state = {
+      scale: 1,
+      flour: 'whole',   // 'whole' | 'split'
+      fat: 'oil',       // 'oil' | 'oilfree'
+      muted: false,
+      checked: {}
+    };
+
+    const EQUIPMENT = [
+      { id: 'eq1', text: '2–3 flat baking trays lined with parchment paper' },
+      { id: 'eq2', text: 'Large mixing bowl & clean tea towel' },
+      { id: 'eq3', text: 'Bench scraper or sharp knife for cutting pillows' },
+      { id: 'eq4', text: 'Wire cooling rack & airtight storage tin' }
+    ];
+
+    const STEPS = [
+      {
+        id: 'st1',
+        title: 'Activate yeast & soften poppy seeds',
+        desc: 'Stir yeast and 1 tbsp of the syrup into lukewarm water or plant milk; leave 8 minutes until frothy. Optional for extra tenderness: cover poppy seeds with a splash of boiling water for 5 minutes, then drain thoroughly.',
+        timers: [
+          { label: 'Yeast Bloom', mins: 8, shakeHalfway: false },
+          { label: 'Poppy Soak', mins: 5, shakeHalfway: false }
+        ]
+      },
+      {
+        id: 'st2',
+        title: 'Mix and knead the dough (5–7 min)',
+        desc: 'Combine flour, salt, and poppy seeds in a bowl. Pour in frothy yeast, remaining syrup, and oil (or applesauce). Knead on a lightly floured surface until smooth and supple—spelt dough is softer than wheat, so add extra flour a tablespoon at a time only if sticky.',
+        timers: []
+      },
+      {
+        id: 'st3',
+        title: 'Let the dough rise (45–60 min)',
+        desc: 'Place dough in a lightly oiled bowl, cover with a clean tea towel, and rest in a warm spot until roughly doubled in size.',
+        timers: [
+          { label: 'Dough Rise', mins: 50, shakeHalfway: false }
+        ]
+      },
+      {
+        id: 'st4',
+        title: 'Preheat oven, roll ropes & cut 1 cm pillows',
+        desc: 'Preheat oven to 180°C fan (200°C conventional / Gas Mark 6). Divide dough into 4–5 pieces, roll each into a pencil-thin rope (~1 cm thick), slice crosswise into 1 cm nuggets, and scatter in a single layer on lined trays.',
+        timers: []
+      },
+      {
+        id: 'st5',
+        title: 'Bake until lightly golden (10–14 min per tray)',
+        desc: 'Bake on the middle shelf, shaking the tray gently halfway through so every side browns evenly. Watch closely from minute 10—wholemeal spelt and date syrup brown fast.',
+        timers: [
+          { label: 'Bake: Soft (11m)', mins: 11, shakeHalfway: true },
+          { label: 'Bake: Crisp (13m)', mins: 13, shakeHalfway: true }
+        ]
+      },
+      {
+        id: 'st6',
+        title: 'Cool completely (optional 10-min oven dry)',
+        desc: 'Transfer to a wire rack to cool—they crisp up noticeably as they cool. For extra-crunchy kūčiukai for soaking in poppy seed milk or soy milk, turn the oven off and leave the tray inside with the door slightly ajar for 10 minutes.',
+        timers: [
+          { label: 'Oven Dry (Door Ajar)', mins: 10, shakeHalfway: false }
+        ]
+      }
+    ];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state = { ...state, ...JSON.parse(raw) };
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function fmt(val, unit) {
+      if (unit === 'g' || unit === 'ml') {
+        const v = Math.round(val * 2) / 2;
+        return `${Number.isInteger(v) ? v : v.toFixed(1)} ${unit}`;
+      }
+      const nice = Math.round(val * 4) / 4;
+      const w = Math.floor(nice);
+      const f = nice - w;
+      const fmap = { 0.25: '¼', 0.5: '½', 0.75: '¾' };
+      const str = (w > 0 ? w : '') + (fmap[f] || (f ? nice.toFixed(1) : ''));
+      return `${str || '¼'} ${unit}`;
+    }
+
+    function getIngredients() {
+      const s = state.scale;
+      const list = [];
+      if (state.flour === 'whole') {
+        list.push({ id: 'i-fl1', qty: fmt(300 * s, 'g'), name: 'wholemeal spelt flour' });
+      } else {
+        list.push({ id: 'i-fl1', qty: fmt(150 * s, 'g'), name: 'wholemeal spelt flour' });
+        list.push({ id: 'i-fl2', qty: fmt(150 * s, 'g'), name: 'white spelt or plain flour' });
+      }
+      list.push({ id: 'i-liq', qty: fmt(150 * s, 'ml'), name: 'lukewarm water or unsweetened soy/almond milk' });
+      list.push({ id: 'i-yst', qty: fmt(7 * s, 'g'), name: `instant dried yeast (${s === 0.5 ? '½ sachet' : s === 1 ? '1 sachet' : '2 sachets'})` });
+      list.push({ id: 'i-pop', qty: fmt(45 * s, 'g'), name: 'blue poppy seeds' });
+      list.push({ id: 'i-syr', qty: fmt(2.5 * s, 'tbsp'), name: 'date syrup or maple syrup' });
+      if (state.fat === 'oil') {
+        list.push({ id: 'i-fat', qty: fmt(2 * s, 'tbsp'), name: 'mild cold-pressed rapeseed or sunflower oil' });
+      } else {
+        list.push({ id: 'i-fat', qty: fmt(2 * s, 'tbsp'), name: 'unsweetened applesauce (oil-free swap)' });
+      }
+      list.push({ id: 'i-slt', qty: fmt(0.5 * s, 'tsp'), name: 'fine sea salt' });
+      return list;
+    }
+
+    function render() {
+      // Controls active state
+      document.querySelectorAll('#scaleSeg button').forEach(b => b.classList.toggle('active', Number(b.dataset.scale) === state.scale));
+      document.querySelectorAll('#flourSeg button').forEach(b => b.classList.toggle('active', b.dataset.flour === state.flour));
+      document.querySelectorAll('#fatSeg button').forEach(b => b.classList.toggle('active', b.dataset.fat === state.fat));
+      document.getElementById('muteBtn').textContent = state.muted ? 'Sound: Off' : 'Sound: On';
+
+      // Yield
+      const yields = { 0.5: '1–2 baking trays', 1: '2–3 baking trays', 2: '4–6 baking trays' };
+      document.getElementById('yieldVal').textContent = yields[state.scale] || '2–3 trays';
+
+      // Ingredients
+      const ings = getIngredients();
+      let ingDone = 0;
+      document.getElementById('ingredientsList').innerHTML = ings.map(ing => {
+        const key = `k-${ing.id}`;
+        const done = !!state.checked[key];
+        if (done) ingDone++;
+        return `
+          <li>
+            <label class="check-item ${done ? 'done' : ''}">
+              <input type="checkbox" data-key="${key}" ${done ? 'checked' : ''} />
+              <span class="item-text"><span class="qty">${ing.qty}</span> ${ing.name}</span>
+            </label>
+          </li>`;
+      }).join('');
+      document.getElementById('ingProgress').textContent = `${ingDone}/${ings.length}`;
+
+      // Dynamic note
+      const notes = [];
+      if (state.flour === 'whole') notes.push('<strong>100% Wholemeal Spelt:</strong> Deep nutty aroma and sturdy crumb; handle gently when kneading so gluten stays tender.');
+      else notes.push('<strong>50/50 Light Split:</strong> Slightly airier, lighter pillows—ideal if you enjoy snacking on kūčiukai dry.');
+      if (state.fat === 'oilfree') notes.push('<strong>Oil-Free Note:</strong> Applesauce yields a denser, extra-crisp biscuit once cooled—wonderful soaked in warm soy or poppy seed milk.');
+      document.getElementById('dynamicNote').innerHTML = notes.join('<br><br>');
+
+      // Equipment
+      document.getElementById('equipmentList').innerHTML = EQUIPMENT.map(eq => {
+        const key = `k-${eq.id}`;
+        const done = !!state.checked[key];
+        return `
+          <li>
+            <label class="check-item ${done ? 'done' : ''}">
+              <input type="checkbox" data-key="${key}" ${done ? 'checked' : ''} />
+              <span class="item-text">${eq.text}</span>
+            </label>
+          </li>`;
+      }).join('');
+
+      // Steps
+      let stDone = 0;
+      document.getElementById('stepsList').innerHTML = STEPS.map((st, idx) => {
+        const key = `k-${st.id}`;
+        const done = !!state.checked[key];
+        if (done) stDone++;
+        const timersHTML = st.timers.length ? `
+          <div class="timer-row">
+            ${st.timers.map((t, ti) => `
+              <button class="timer-btn ${t.shakeHalfway ? 'shake-tag' : ''}" data-step="${idx}" data-tidx="${ti}">
+                &#9201; Start ${t.label}${t.shakeHalfway ? ' · halfway shake' : ''}
+              </button>`).join('')}
+          </div>` : '';
+        return `
+          <div class="step-block ${done ? 'done' : ''}">
+            <label class="step-head check-item ${done ? 'done' : ''}">
+              <input type="checkbox" data-key="${key}" ${done ? 'checked' : ''} />
+              <span class="step-badge">${idx + 1}</span>
+              <span class="step-title">${st.title}</span>
+            </label>
+            <p class="step-desc">${st.desc}</p>
+            ${timersHTML}
+          </div>`;
+      }).join('');
+      document.getElementById('stepProgress').textContent = `${stDone}/${STEPS.length}`;
+    }
+
+    // ---------------- Web Audio Kitchen Timer ----------------
+    let activeTimer = null;
+    let audioCtx = null;
+
+    function playChime(doubleBeep = false) {
+      if (state.muted) return;
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const notes = doubleBeep ? [587.33, 880, 587.33, 880] : [659.25, 880];
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          const start = audioCtx.currentTime + i * 0.22;
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.exponentialRampToValueAtTime(0.18, start + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.45);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(start);
+          osc.stop(start + 0.46);
+        });
+      } catch (e) {}
+    }
+
+    function formatClock(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateDock() {
+      const dock = document.getElementById('timerDock');
+      if (!activeTimer) {
+        dock.classList.remove('visible');
+        return;
+      }
+      dock.classList.add('visible');
+      document.getElementById('dockLabel').textContent = activeTimer.label;
+      document.getElementById('dockTime').textContent = formatClock(activeTimer.remaining);
+      document.getElementById('dockAlert').textContent = activeTimer.alertMsg || '';
+      document.getElementById('dockToggleBtn').textContent = activeTimer.running ? 'Pause' : (activeTimer.remaining === 0 ? 'Restart' : 'Resume');
+    }
+
+    function startTimer(label, mins, shakeHalfway) {
+      if (activeTimer && activeTimer.interval) clearInterval(activeTimer.interval);
+      const totalSec = Math.round(mins * 60);
+      activeTimer = {
+        label,
+        totalSec,
+        remaining: totalSec,
+        shakeHalfway,
+        halfwayFired: false,
+        running: true,
+        alertMsg: shakeHalfway ? `Halfway tray-shake alert at ${formatClock(Math.floor(totalSec / 2))}` : '',
+        interval: null
+      };
+      // Unlock audio on user click
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+      } catch (e) {}
+
+      activeTimer.interval = setInterval(tickTimer, 1000);
+      updateDock();
+    }
+
+    function tickTimer() {
+      if (!activeTimer || !activeTimer.running) return;
+      if (activeTimer.remaining > 0) {
+        activeTimer.remaining--;
+        if (activeTimer.shakeHalfway && !activeTimer.halfwayFired && activeTimer.remaining === Math.floor(activeTimer.totalSec / 2)) {
+          activeTimer.halfwayFired = true;
+          activeTimer.alertMsg = 'Halfway! Gently shake the tray so every side browns evenly.';
+          playChime(false);
+        }
+        if (activeTimer.remaining === 0) {
+          activeTimer.running = false;
+          activeTimer.alertMsg = 'Done! Time is up.';
+          clearInterval(activeTimer.interval);
+          playChime(true);
+        }
+      }
+      updateDock();
+    }
+
+    // Event listeners
+    document.addEventListener('change', e => {
+      if (e.target.matches('input[type="checkbox"][data-key]')) {
+        state.checked[e.target.dataset.key] = e.target.checked;
+        saveState();
+        render();
+      }
+    });
+
+    document.addEventListener('click', e => {
+      const sc = e.target.closest('#scaleSeg button');
+      if (sc) { state.scale = Number(sc.dataset.scale); saveState(); render(); return; }
+      const fl = e.target.closest('#flourSeg button');
+      if (fl) { state.flour = fl.dataset.flour; saveState(); render(); return; }
+      const ft = e.target.closest('#fatSeg button');
+      if (ft) { state.fat = ft.dataset.fat; saveState(); render(); return; }
+
+      const tb = e.target.closest('.timer-btn');
+      if (tb) {
+        const t = STEPS[Number(tb.dataset.step)].timers[Number(tb.dataset.tidx)];
+        startTimer(t.label, t.mins, t.shakeHalfway);
+        return;
+      }
+    });
+
+    document.getElementById('muteBtn').addEventListener('click', () => {
+      state.muted = !state.muted;
+      saveState();
+      render();
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      if (confirm('Clear all checked ingredients, equipment, and steps?')) {
+        state.checked = {};
+        saveState();
+        render();
+      }
+    });
+
+    document.getElementById('dockToggleBtn').addEventListener('click', () => {
+      if (!activeTimer) return;
+      if (activeTimer.remaining === 0) {
+        startTimer(activeTimer.label, activeTimer.totalSec / 60, activeTimer.shakeHalfway);
+        return;
+      }
+      activeTimer.running = !activeTimer.running;
+      if (activeTimer.running) {
+        clearInterval(activeTimer.interval);
+        activeTimer.interval = setInterval(tickTimer, 1000);
+      } else {
+        clearInterval(activeTimer.interval);
+      }
+      updateDock();
+    });
+
+    document.getElementById('dockPlusBtn').addEventListener('click', () => {
+      if (!activeTimer) return;
+      activeTimer.remaining += 60;
+      if (!activeTimer.running) {
+        activeTimer.running = true;
+        clearInterval(activeTimer.interval);
+        activeTimer.interval = setInterval(tickTimer, 1000);
+      }
+      updateDock();
+    });
+
+    document.getElementById('dockStopBtn').addEventListener('click', () => {
+      if (activeTimer && activeTimer.interval) clearInterval(activeTimer.interval);
+      activeTimer = null;
+      updateDock();
+    });
+
+    loadState();
+    render();
+  </script>
+</body>
+</html>
