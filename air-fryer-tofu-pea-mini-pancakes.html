@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Air Fryer Tofu &amp; Pea Mini Pancakes</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #141414;
+      --muted: #666666;
+      --border: #e6e6e6;
+      --accent: #141414;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding: 4rem 1.5rem;
+    }
+
+    main {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+      font-size: 0.875rem;
+      text-underline-offset: 0.2em;
+    }
+
+    header {
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      font-size: 0.875rem;
+    }
+
+    .meta dt {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .meta dd {
+      font-weight: 500;
+      margin-top: 0.15rem;
+    }
+
+    section {
+      margin-bottom: 2.75rem;
+    }
+
+    h2 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .ingredients {
+      list-style: none;
+    }
+
+    .ingredients li {
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ingredients label {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      cursor: pointer;
+    }
+
+    .ingredients input[type="checkbox"] {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .ingredients input[type="checkbox"]:checked + span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .steps {
+      list-style: none;
+      counter-reset: step;
+    }
+
+    .steps li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 2rem 1fr;
+      margin-bottom: 1.25rem;
+    }
+
+    .steps li::before {
+      content: counter(step, decimal-leading-zero);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding-top: 0.15rem;
+    }
+
+    .notes {
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .notes ul {
+      list-style: none;
+    }
+
+    .notes li {
+      margin-bottom: 0.6rem;
+    }
+
+    .notes strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 2.5rem 1.25rem;
+      }
+      .meta {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media print {
+      body {
+        padding: 0;
+      }
+      .back-link,
+      .ingredients input[type="checkbox"] {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back-link" href="index.html" lang="lt">← Kūčių receptai</a>
+    <header>
+      <p class="eyebrow">Savoury Breakfast</p>
+      <h1>Air Fryer Tofu &amp; Pea Mini Pancakes</h1>
+      <dl class="meta">
+        <div>
+          <dt>Yield</dt>
+          <dd>4 ramekins</dd>
+        </div>
+        <div>
+          <dt>Prep</dt>
+          <dd>5 mins</dd>
+        </div>
+        <div>
+          <dt>Cook</dt>
+          <dd>14–16 mins</dd>
+        </div>
+        <div>
+          <dt>Temp</dt>
+          <dd>180°C</dd>
+        </div>
+      </dl>
+    </header>
+
+    <section aria-labelledby="ingredients-heading">
+      <h2 id="ingredients-heading">Ingredients</h2>
+      <ul class="ingredients">
+        <li><label><input type="checkbox"><span><strong>150g tofu</strong> (silken for softer, firm for heartier)</span></label></li>
+        <li><label><input type="checkbox"><span><strong>60g flour</strong> (oat, chickpea, or plain/wholemeal)</span></label></li>
+        <li><label><input type="checkbox"><span><strong>60–80ml unsweetened plant milk</strong> or water</span></label></li>
+        <li><label><input type="checkbox"><span><strong>½ tsp baking powder</strong></span></label></li>
+        <li><label><input type="checkbox"><span><strong>80g frozen peas</strong>, rinsed under warm water for 30 seconds</span></label></li>
+        <li><label><input type="checkbox"><span><strong>1 handful fresh herbs</strong>, finely chopped (chives, parsley, dill, or coriander)</span></label></li>
+        <li><label><input type="checkbox"><span><strong>½ tsp garlic powder</strong>, ½ tsp salt, black pepper</span></label></li>
+        <li><label><input type="checkbox"><span><strong>1 tbsp nutritional yeast</strong> (optional)</span></label></li>
+        <li><label><input type="checkbox"><span><strong>Oil spray</strong> or neutral oil, for greasing</span></label></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="method-heading">
+      <h2 id="method-heading">Method</h2>
+      <ol class="steps">
+        <li><div><strong>Prep the ramekins.</strong> Lightly grease 4 standard ramekins (8–9cm wide). If using ceramic rather than silicone, place a small circle of baking paper at the base.</div></li>
+        <li><div><strong>Blend the batter.</strong> Combine the tofu, flour, baking powder, seasonings, and 60ml liquid in a blender until smooth and thick. Add the extra splash of liquid only if too stiff to pour.</div></li>
+        <li><div><strong>Fold in mix-ins.</strong> Stir the thawed peas and chopped herbs into the batter by hand so the peas stay whole.</div></li>
+        <li><div><strong>Fill evenly.</strong> Divide the batter across the 4 ramekins to a depth of about 1.5–2cm.</div></li>
+        <li><div><strong>Air fry.</strong> Cook all 4 ramekins at 180°C for 14–16 minutes until lightly golden on top and a skewer inserted in the centre comes out clean.</div></li>
+        <li><div><strong>Unmould.</strong> Rest for 2 minutes, loosen the edges with a butter knife, and tip out. For crispier bottoms, return the unmoulded pancakes to the rack for 2 extra minutes.</div></li>
+      </ol>
+    </section>
+
+    <section class="notes" aria-labelledby="notes-heading">
+      <h2 id="notes-heading">Notes</h2>
+      <ul>
+        <li><strong>Silicone vs. ceramic:</strong> Silicone heats faster and releases cleanly without paper. Ceramic may need 2–3 extra minutes.</li>
+        <li><strong>Keep it shallow:</strong> Overfilling browns the tops before the centres set.</li>
+        <li><strong>To serve:</strong> Top with sliced avocado, hummus, yoghurt, sriracha, or a squeeze of lemon.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
